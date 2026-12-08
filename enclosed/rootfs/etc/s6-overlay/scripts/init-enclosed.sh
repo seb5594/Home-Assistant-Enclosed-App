@@ -1,4 +1,4 @@
-#!/command/with-contenv sh
+#!/bin/sh
 set -eu
 
 mkdir -p /data/enclosed /run/enclosed

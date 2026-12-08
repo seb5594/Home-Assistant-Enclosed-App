@@ -1,4 +1,4 @@
-#!/command/with-contenv sh
+#!/bin/sh
 set -eu
 
 if [ ! -f /run/enclosed/env ]; then
@@ -6,6 +6,7 @@ if [ ! -f /run/enclosed/env ]; then
   exit 1
 fi
 
+# shellcheck disable=SC1091
 set -a
 . /run/enclosed/env
 set +a

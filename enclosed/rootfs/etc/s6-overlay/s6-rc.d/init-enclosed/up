@@ -1,3 +1,1 @@
-#!/bin/sh
-set -eu
-exec /etc/s6-overlay/scripts/init-enclosed.sh
+/etc/s6-overlay/scripts/init-enclosed.sh

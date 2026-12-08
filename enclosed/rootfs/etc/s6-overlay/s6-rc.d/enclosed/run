@@ -6,8 +6,8 @@ if [ ! -f /run/enclosed/env ]; then
   exit 1
 fi
 
-# shellcheck disable=SC1091
 set -a
+# shellcheck disable=SC1091
 . /run/enclosed/env
 set +a
 

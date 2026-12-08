@@ -1,64 +1,78 @@
 <!-- header:begin (generated from project metadata) -->
-<h1 align="center">Example App</h1>
+<h1 align="center">
+  <img src="https://raw.githubusercontent.com/seb5594/Home-Assistant-Enclosed-App/dev/enclosed/logo.png" alt="Enclosed" width="250" height="100">
+  <br>
+  Enclosed
+</h1>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/seb5594/Home-Assistant-App-Template/dev/example-app/logo.png" alt="Example App" width="360" height="90">
-</p>
-
----
-
-<p align="center">
-  <a href="https://paypal.me/seb5594"><img src="https://img.shields.io/static/v1?label=Support&amp;message=PayPal&amp;color=0070BA&amp;logo=paypal&amp;logoColor=white&amp;style=for-the-badge" alt="PayPal" height="40"></a>
-  <a href="https://buymeacoffee.com/seb5594"><img src="https://raw.githubusercontent.com/seb5594/Home-Assistant-Apps/473dc258f963096745aac327df54950eb9b59066/.github/assets/support-beer.svg" alt="Buy me a beer" height="40"></a><br>
-  <a href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fseb5594%2FHome-Assistant-Apps"><img src="https://img.shields.io/static/v1?label=Home%20Assistant&amp;message=Add%20app%20repository&amp;color=18BCF2&amp;logo=homeassistant&amp;logoColor=white&amp;style=for-the-badge" alt="Home Assistant" height="28"></a>
-  <a href="https://github.com/seb5594/Home-Assistant-App-Template/releases"><img src="https://img.shields.io/static/v1?label=version&amp;message=0.1.0&amp;color=1877A5&amp;style=for-the-badge" alt="version" height="28"></a><br>
-  <img src="https://img.shields.io/static/v1?label=arch&amp;message=amd64%20%C2%B7%20aarch64%20%C2%B7%20armv7%20%C2%B7%20armhf%20%C2%B7%20i386&amp;color=157F71&amp;style=flat" alt="arch" height="20">
-  <a href="https://github.com/seb5594/home-assistant-base-multi-arch"><img src="https://img.shields.io/static/v1?label=base%20image&amp;message=3.24-2026.11.0&amp;color=1877A5&amp;style=flat" alt="base image" height="20"></a>
-  <img src="https://img.shields.io/static/v1?label=stage&amp;message=stable&amp;color=2F855A&amp;style=flat" alt="stage" height="20">
-  <img src="https://img.shields.io/static/v1?label=mounts%20%28read-only%29&amp;message=config&amp;color=157F71&amp;style=flat" alt="mounts (read-only)" height="20"><br>
-  <a href="https://github.com/seb5594/Home-Assistant-Apps/stargazers"><img src="https://img.shields.io/github/stars/seb5594/Home-Assistant-App-Template?label=stars&amp;style=flat" alt="stars" height="20"></a>
-  <a href="https://github.com/seb5594/Home-Assistant-Apps/issues"><img src="https://img.shields.io/github/issues/seb5594/Home-Assistant-App-Template?label=issues&amp;style=flat" alt="issues" height="20"></a>
-  <a href="https://github.com/seb5594/Home-Assistant-App-Template/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/seb5594/Home-Assistant-App-Template/ci.yml?branch=dev&amp;label=checks&amp;style=flat" alt="checks" height="20"></a>
-  <a href="https://github.com/seb5594/Home-Assistant-Apps#license"><img src="https://img.shields.io/github/license/seb5594/Home-Assistant-App-Template?label=license&amp;style=flat" alt="license" height="20"></a>
+  <a href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fseb5594%2FHome-Assistant-Enclosed-App"><img src="https://img.shields.io/static/v1?label=Home%20Assistant&amp;message=Add%20app%20repository&amp;color=18BCF2&amp;logo=homeassistant&amp;logoColor=white&amp;style=for-the-badge" alt="Home Assistant" height="28"></a><br>
+  <a href="https://github.com/seb5594/Home-Assistant-Enclosed-App/releases"><img src="https://img.shields.io/static/v1?label=app%20version&amp;message=Dev%201&amp;color=1877A5&amp;style=for-the-badge" alt="app version" height="28"></a><br>
+  <img src="https://img.shields.io/static/v1?label=stage&amp;message=experimental&amp;color=2F855A&amp;style=flat" alt="stage" height="20">
+  <img src="https://img.shields.io/static/v1?label=arch&amp;message=amd64%20%C2%B7%20aarch64&amp;color=157F71&amp;style=flat" alt="arch" height="20">
+  <a href="https://github.com/seb5594/home-assistant-base-multi-arch"><img src="https://img.shields.io/static/v1?label=base%20image&amp;message=3.24&amp;color=1877A5&amp;style=flat" alt="base image" height="20"></a><br>
+  <a href="https://github.com/seb5594/Home-Assistant-Enclosed-App/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/seb5594/Home-Assistant-Enclosed-App/ci.yml?branch=dev&amp;label=checks&amp;style=flat" alt="checks" height="20"></a>
+  <a href="https://github.com/seb5594/Home-Assistant-Apps/issues"><img src="https://img.shields.io/github/issues/seb5594/Home-Assistant-Enclosed-App?label=issues&amp;style=flat" alt="issues" height="20"></a><br>
+  <a href="https://paypal.me/seb5594"><img src="https://img.shields.io/static/v1?label=Support&amp;message=PayPal&amp;color=0070BA&amp;logo=paypal&amp;logoColor=white&amp;style=for-the-badge" alt="PayPal" height="24"></a>
+  <a href="https://buymeacoffee.com/seb5594"><img src="https://raw.githubusercontent.com/seb5594/Home-Assistant-Apps/473dc258f963096745aac327df54950eb9b59066/.github/assets/support-beer.svg" alt="Buy me a beer" height="24"></a><br>
+  <a href="https://github.com/seb5594/Home-Assistant-Apps#license"><img src="https://img.shields.io/github/license/seb5594/Home-Assistant-Enclosed-App?label=license&amp;style=flat" alt="license" height="20"></a>
 </p>
 <!-- header:end -->
 
 **🇬🇧 English** · [🇩🇪 Deutsch](README.de.md)
 
-A starting point for a Home Assistant app with the shared pipeline already wired in: validation,
-multi-architecture build, runtime tests, GHCR release and README badges.
+An experimental Home Assistant app that packages the open-source
+[Enclosed](https://github.com/CorentinTh/enclosed) private-note service as a
+rootless, persistent, multi-architecture app. It is a client-side encrypted
+alternative to Privnote with the Home Assistant packaging and presentation I use
+across my projects.
 
-## Using this template
+## Highlights
 
-1. Create a repository from this template. Name it `Home-Assistant-<project>-App` so the
-   [app catalog](https://github.com/seb5594/Home-Assistant-Apps) picks it up.
-2. Rename `example-app/` and set `slug`, `name`, `url`, `description` and the options in `config.yaml`.
-   The folder name must equal the slug.
-3. Replace the repository URL in the `Dockerfile` label and change the greeting logic in `run.sh`.
-   Every `apk` package is pinned through a build argument with a legacy twin (`ARG JQ_VERSION=` and
-   `ARG JQ_VERSION_LEGACY=`): the twin carries the Alpine 3.22 version used for `armv7`, `armhf` and `i386`.
-   Remove those architectures from `config.yaml` to drop the twins.
-4. Adjust `.github/tests/runtime.sh`; it runs inside the built image.
-5. Regenerate the badge block above and commit the result:
+- Runs the Enclosed web UI and API on the signature **port 5594**.
+- Builds the exact upstream release and applies a small, reproducible custom footer.
+- Runs the Node.js service rootless as UID/GID `65532`.
+- Persists encrypted note data below `/data/enclosed` and the generated JWT secret below `/data`.
+- Uses the shared [`hass-workflows`](https://github.com/seb5594/hass-workflows) engine for validation,
+  multi-architecture builds, GHCR publishing and experimental releases.
+- Watches the upstream repository daily and supports an on-demand rebuild from GitHub Actions.
 
-   ```bash
-   git clone https://github.com/seb5594/hass-workflows .engine   # private; needs access
-   python .engine/.scripts/readme.py
-   ```
+## Install
 
-6. Raise `version` in `config.yaml` and the `BUILD_VERSION` default in the `Dockerfile` together
-   with a new `CHANGELOG.md` entry for every release.
+Add this repository to Home Assistant's app repository list:
 
-The only workflow, `.github/workflows/ci.yml`, calls the shared engine at a pinned commit and
-needs the `ORCHESTRATION_PAT` secret. Pin base images and every `apk` package to an exact
-version; the pipeline rejects anything floating.
+`https://github.com/seb5594/Home-Assistant-Enclosed-App`
+
+Install **Enclosed** and open its Web UI through Home Assistant or the generated
+port-5594 link.
+
+## Versioning and upstream following
+
+The first build for an upstream version uses `<upstream>-dev1`, for example
+`1.16.1-dev1`. A new upstream release starts a new `-dev1` series; each manual
+on-demand rebuild of the same release increments the suffix (`-dev2`, `-dev3`, ...).
+The scheduled `Follow Enclosed upstream` workflow commits source/version changes
+to `dev`, which starts the shared build and release pipeline.
+
+The app is deliberately marked **experimental**. The upstream project and this
+wrapper can change behavior between builds; keep backups of `/config` and treat
+note links as secrets.
+
+## Configuration
+
+The app exposes Enclosed's core retention, cleanup, authentication, CORS and API
+base-path settings in its Home Assistant configuration. For a public deployment,
+enable `authentication_required`, configure authorized bcrypt users and put HTTPS
+in front of the app with a reverse proxy.
+
+See [enclosed/DOCS.md](enclosed/DOCS.md) for storage, security and update details.
 
 <!-- support:begin (generated, shared text) -->
-## Say thanks
+## Say thanks ☕
 
-All my projects are built in my spare time, just for the fun of it. Still, they take a lot of time and care, and many of the smart home gadgets I buy end up here because I want to make them cloud-free and smart-home ready. Every bit of support means a lot to me.
+I spend a lot of my free time building these projects because I genuinely enjoy turning new Home Assistant ideas into something useful and sharing them with the community. Many of the smart home gadgets I buy end up here sooner or later – preferably local and cloud-free! As much as I enjoy it, there is still a lot of time and work behind each project.
 
-If my work helped you or turned out to be useful, show your appreciation with a hot drink for my next sleepless night.
+If you like one of my projects or it makes your everyday life a little easier, a GitHub star ⭐, feedback or a hot drink for my next sleepless night would mean a lot to me. Every bit of support keeps me motivated to bring more ideas to life!
 
 [![PayPal](https://img.shields.io/static/v1?label=Support&message=PayPal&color=0070BA&logo=paypal&logoColor=white&style=for-the-badge)](https://paypal.me/seb5594) [![Buy me a beer](https://raw.githubusercontent.com/seb5594/Home-Assistant-Apps/473dc258f963096745aac327df54950eb9b59066/.github/assets/support-beer.svg)](https://buymeacoffee.com/seb5594)
 <!-- support:end -->

@@ -1,0 +1,9 @@
+{
+  "releaseNotes": {
+    "repository": "CorentinTh/enclosed",
+    "tagPattern": "v{version}",
+    "versionArgument": "ENCLOSED_VERSION",
+    "versionPattern": "^(?P<version>\\d+\\.\\d+\\.\\d+)$",
+    "maxCharacters": 12000
+  }
+}

@@ -1,0 +1,48 @@
+name: "Enclosed"
+version: "1.16.1-dev1"
+slug: "enclosed"
+description: "Experimentelle, clientseitig verschlüsselte Privnotiz-Alternative mit Home-Assistant-Integration."
+url: "https://github.com/seb5594/Home-Assistant-Enclosed-App"
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+init: false
+stage: experimental
+ports:
+  5594/tcp: 5594
+ports_description:
+  5594/tcp: "Enclosed Web-UI und API (seb5594-Port)"
+webui: "http://[HOST]:[PORT:5594]"
+panel_icon: "mdi:note-lock-outline"
+options:
+  default_delete_after_reading: false
+  default_note_ttl_seconds: 3600
+  allow_no_expiration: true
+  default_no_expiration: false
+  max_encrypted_payload_length: 52428800
+  delete_expired_notes_enabled: true
+  delete_expired_notes_cron: "0 * * * *"
+  delete_expired_notes_run_on_startup: true
+  authentication_required: false
+  authentication_users: ""
+  authentication_jwt_secret: ""
+  authentication_jwt_duration_seconds: 604800
+  cors_origins: ""
+  public_base_api_url: "/"
+schema:
+  default_delete_after_reading: bool
+  default_note_ttl_seconds: "list(3600|86400|604800|2592000)"
+  allow_no_expiration: bool
+  default_no_expiration: bool
+  max_encrypted_payload_length: "int(1024,524288000)"
+  delete_expired_notes_enabled: bool
+  delete_expired_notes_cron: str
+  delete_expired_notes_run_on_startup: bool
+  authentication_required: bool
+  authentication_users: "str?"
+  authentication_jwt_secret: "password?"
+  authentication_jwt_duration_seconds: "int(60,31536000)"
+  cors_origins: "str?"
+  public_base_api_url: str

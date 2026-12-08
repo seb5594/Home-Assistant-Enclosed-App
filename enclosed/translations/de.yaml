@@ -1,0 +1,43 @@
+configuration:
+  default_delete_after_reading:
+    name: "Standardmäßig nach dem Lesen löschen"
+    description: "Aktiviert die Checkbox 'Nach dem Lesen löschen' beim Erstellen neuer Notizen standardmäßig."
+  default_note_ttl_seconds:
+    name: "Standard-Ablaufzeit (Sekunden)"
+    description: "Erlaubte Werte: 3600 (1 Stunde), 86400 (1 Tag), 604800 (1 Woche), 2592000 (1 Monat)."
+  allow_no_expiration:
+    name: "Notizen ohne Ablaufdatum erlauben"
+    description: "Ermöglicht das Erstellen von Notizen ohne automatisches Verfallsdatum."
+  default_no_expiration:
+    name: "Standardmäßig ohne Ablaufdatum"
+    description: "Wählt 'Kein Ablaufdatum' standardmäßig vor, wenn dies erlaubt ist."
+  max_encrypted_payload_length:
+    name: "Maximale verschlüsselte Nutzlast (Bytes)"
+    description: "Maximale Größe einer verschlüsselten Notiz inklusive Anhängen (Standard: 52428800 Bytes / 50 MiB)."
+  delete_expired_notes_enabled:
+    name: "Abgelaufene Notizen automatisch löschen"
+    description: "Aktiviert den periodischen Bereinigungs-Task für abgelaufene Notizen."
+  delete_expired_notes_cron:
+    name: "Bereinigungs-Intervall (Cron)"
+    description: "Cron-Ausdruck für den Löschlauf abgelaufener Notizen (Standard: '0 * * * *')."
+  delete_expired_notes_run_on_startup:
+    name: "Bereinigung beim Start ausführen"
+    description: "Löscht abgelaufene Notizen direkt beim Start der App."
+  authentication_required:
+    name: "Authentifizierung erzwingen"
+    description: "Verlangt eine Anmeldung zum Erstellen von Notizen; das Lesen bleibt linkbasiert."
+  authentication_users:
+    name: "Berechtigte Benutzer (E-Mail:Bcrypt-Hash)"
+    description: "Kommagetrennte Liste aus dem Enclosed-Generator für authentifizierte Benutzer."
+  authentication_jwt_secret:
+    name: "JWT-Signaturschlüssel"
+    description: "Leer lassen, um beim ersten Start automatisch ein sicheres Zufalls-Secret zu erzeugen."
+  authentication_jwt_duration_seconds:
+    name: "JWT-Gültigkeitsdauer (Sekunden)"
+    description: "Gültigkeitsdauer ausgestellter Login-Tokens (Standard: 604800 / 7 Tage)."
+  cors_origins:
+    name: "Erlaubte CORS-Origins"
+    description: "Optionale Reverse-Proxy-Domain, zum Beispiel https://notes.example.com."
+  public_base_api_url:
+    name: "Öffentliche API-Basis-URL"
+    description: "Basis-URL oder Pfad der öffentlichen API (Standard: '/')."

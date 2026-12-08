@@ -1,0 +1,14 @@
+#!/command/with-contenv sh
+set -eu
+
+if [ ! -f /run/enclosed/env ]; then
+  echo 'ERROR: Enclosed runtime environment was not initialized.' >&2
+  exit 1
+fi
+
+set -a
+. /run/enclosed/env
+set +a
+
+cd /app
+exec s6-setuidgid enclosed node /app/index.cjs

@@ -1,0 +1,63 @@
+name: Follow Enclosed upstream
+
+on:
+  schedule:
+    - cron: '41 4 * * *'
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Force an experimental rebuild of the current upstream release
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: follow-enclosed-upstream
+  cancel-in-progress: false
+
+jobs:
+  follow:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: dev
+          fetch-depth: 0
+          token: ${{ github.token }}
+      - uses: actions/checkout@v7
+        with:
+          repository: seb5594/hass-workflows
+          ref: main
+          token: ${{ secrets.ORCHESTRATION_PAT || github.token }}
+          path: .engine
+          persist-credentials: false
+      - name: Follow the latest upstream release
+        id: upstream
+        env:
+          FORCE_REBUILD: ${{ inputs.build || false }}
+        shell: bash
+        run: |
+          if [[ "$FORCE_REBUILD" == "true" ]]; then
+            python scripts/follow_upstream.py --force
+          else
+            python scripts/follow_upstream.py
+          fi
+      - name: Commit and push the version bump
+        if: steps.upstream.outputs.changed == 'true'
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add enclosed/Dockerfile enclosed/config.yaml enclosed/CHANGELOG.md
+          git commit -m "chore(upstream): follow Enclosed ${{ steps.upstream.outputs.upstream_version }}"
+          git push origin HEAD:dev
+      - name: Build current revision on demand
+        if: github.event_name == 'workflow_dispatch' && inputs.build == true && steps.upstream.outputs.changed != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ci.yml --ref dev --field draft=false

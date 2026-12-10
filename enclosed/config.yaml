@@ -15,7 +15,7 @@ ingress_port: 5594
 ports:
   5594/tcp: 5594
 ports_description:
-  5594/tcp: "Enclosed Web-UI und API (seb5594-Port)"
+  5594/tcp: "Enclosed Web-UI and API"
 webui: "http://[HOST]:[PORT:5594]"
 panel_icon: "mdi:note-lock-outline"
 options:

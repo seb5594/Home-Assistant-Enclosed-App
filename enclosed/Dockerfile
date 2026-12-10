@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.25-2026.11.1
-ARG BUILD_VERSION=1.16.1-dev3
+ARG BUILD_VERSION=1.16.1-dev4
 ARG ENCLOSED_VERSION=1.16.1
 
 FROM node:26.12.1-alpine AS builder
@@ -20,7 +20,9 @@ RUN node /tmp/customize-upstream.mjs \
     /src/packages/app-client/src/modules/ui/layouts/app.layout.tsx \
     /src/packages/app-client/vite.config.ts \
     /src/packages/app-client/src/index.tsx \
-    /src/packages/app-client/src/modules/shared/http/http-client.models.ts
+    /src/packages/app-client/src/modules/shared/http/http-client.models.ts \
+    /src/packages/app-client/src/locales/locales.ts \
+    /src/packages/app-client/src/modules/i18n/i18n.provider.tsx
 
 RUN pnpm install --frozen-lockfile --ignore-scripts \
     && pnpm --filter @enclosed/crypto run build \
@@ -30,7 +32,7 @@ RUN pnpm install --frozen-lockfile --ignore-scripts \
 
 # Home Assistant's pinned Alpine/s6 base is the runtime. Node.js is installed
 # from that base's repository so the app remains rootless and backup-friendly.
-FROM ${BUILD_FROM}
+FROM --platform=$TARGETPLATFORM ${BUILD_FROM}
 
 ARG BUILD_VERSION
 

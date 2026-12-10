@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.16.1-dev4
+
+* Use the target platform when selecting the pinned Home Assistant base image.
+* Make English the default UI language and keep German as the only secondary locale for German system/browser preferences.
+
 ## 1.16.1-dev3
 
 * Enabled Home Assistant Ingress on port `5594`.

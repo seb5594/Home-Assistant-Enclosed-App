@@ -1,9 +1,9 @@
 import fs from 'node:fs';
 
-const [target, viteConfigTarget, routerTarget, httpClientModelsTarget] = process.argv.slice(2);
-if (!target || !viteConfigTarget || !routerTarget || !httpClientModelsTarget) {
+const [target, viteConfigTarget, routerTarget, httpClientModelsTarget, localesTarget, i18nProviderTarget] = process.argv.slice(2);
+if (!target || !viteConfigTarget || !routerTarget || !httpClientModelsTarget || !localesTarget || !i18nProviderTarget) {
   throw new Error(
-    'Usage: node customize-upstream.mjs <app-layout.tsx> <vite.config.ts> <index.tsx> <http-client.models.ts>',
+    'Usage: node customize-upstream.mjs <app-layout.tsx> <vite.config.ts> <index.tsx> <http-client.models.ts> <locales.ts> <i18n.provider.tsx>',
   );
 }
 
@@ -88,4 +88,55 @@ replaceOnce(
   '  origin = window.location.origin,\n',
   '  origin = window.location.href,\n',
   'Ingress-relative API base URL',
+);
+
+replaceOnce(
+  localesTarget,
+  `export const locales = [
+  { key: 'id', name: 'Bahasa Indonesia' },
+  { key: 'de', name: 'Deutsch' },
+  { key: 'en', name: 'English' },
+  { key: 'es', name: 'Español' },
+  { key: 'fr', name: 'Français' },
+  { key: 'it', name: 'Italiano' },
+  { key: 'hu', name: 'Magyar' },
+  { key: 'nl', name: 'Nederlands' },
+  { key: 'pl', name: 'Polski' },
+  { key: 'pt', name: 'Português' },
+  { key: 'pt-BR', name: 'Português (Brasil)' },
+  { key: 'vi', name: 'Tiếng Việt' },
+  { key: 'tr', name: 'Türkçe' },
+  { key: 'ru', name: 'Русский' },
+  { key: 'ar', name: 'العربية' },
+  { key: 'zh-CN', name: '简体中文' },
+  { key: 'zh-TW', name: '繁體中文' },
+] as const;`,
+  `export const locales = [
+  { key: 'de', name: 'Deutsch' },
+  { key: 'en', name: 'English' },
+] as const;`,
+  'supported locale list',
+);
+
+replaceOnce(
+  i18nProviderTarget,
+  `  const browserLocale = findMatchingLocale({
+    preferredLocales: navigator.languages.map(x => new Intl.Locale(x)),
+    supportedLocales: locales.map(x => new Intl.Locale(x.key)),
+  });
+  const [getLocale, setLocale] = makePersisted(createSignal<Locale>(browserLocale), { name: 'enclosed_locale', storage: localStorage });`,
+  `  // Home Assistant Ingress does not expose the host UI locale to the app.
+  // The browser's preferred languages are the closest available system signal.
+  const preferredLanguages = navigator.languages.length > 0
+    ? navigator.languages
+    : [navigator.language || 'en'];
+  const systemLocale = findMatchingLocale({
+    preferredLocales: preferredLanguages.map(x => new Intl.Locale(x)),
+    supportedLocales: locales.map(x => new Intl.Locale(x.key)),
+  });
+  const [getLocale, setLocale] = makePersisted(createSignal<Locale>(systemLocale), {
+    name: 'enclosed_locale_v2',
+    storage: localStorage,
+  });`,
+  'default locale selection',
 );

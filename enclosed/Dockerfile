@@ -32,6 +32,7 @@ RUN pnpm install --frozen-lockfile --ignore-scripts \
 
 # Home Assistant's pinned Alpine/s6 base is the runtime. Node.js is installed
 # from that base's repository so the app remains rootless and backup-friendly.
+# hadolint ignore=DL3065 -- keep the requested target platform explicit for local Supervisor builds
 FROM --platform=$TARGETPLATFORM ${BUILD_FROM}
 
 ARG BUILD_VERSION

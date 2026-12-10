@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.25-2026.11.1
-ARG BUILD_VERSION=1.16.1-dev2
+ARG BUILD_VERSION=1.16.1-dev3
 ARG ENCLOSED_VERSION=1.16.1
 
 FROM node:26.12.1-alpine AS builder
@@ -17,7 +17,10 @@ RUN git clone --depth 1 --branch "v${ENCLOSED_VERSION}" \
 
 COPY customize-upstream.mjs /tmp/customize-upstream.mjs
 RUN node /tmp/customize-upstream.mjs \
-    /src/packages/app-client/src/modules/ui/layouts/app.layout.tsx
+    /src/packages/app-client/src/modules/ui/layouts/app.layout.tsx \
+    /src/packages/app-client/vite.config.ts \
+    /src/packages/app-client/src/index.tsx \
+    /src/packages/app-client/src/modules/shared/http/http-client.models.ts
 
 RUN pnpm install --frozen-lockfile --ignore-scripts \
     && pnpm --filter @enclosed/crypto run build \

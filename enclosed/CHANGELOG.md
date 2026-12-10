@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.16.1-dev3
+
+* Enabled Home Assistant Ingress on port `5594`.
+* Made the UI assets, router and API paths work behind the Home Assistant Ingress prefix.
+
 ## 1.16.1-dev2
 
 * Pinned the Home Assistant base image to `3.25-2026.11.1`.

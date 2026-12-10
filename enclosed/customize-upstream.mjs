@@ -1,8 +1,10 @@
 import fs from 'node:fs';
 
-const target = process.argv[2];
-if (!target) {
-  throw new Error('Usage: node customize-upstream.mjs <app-layout.tsx>');
+const [target, viteConfigTarget, routerTarget, httpClientModelsTarget] = process.argv.slice(2);
+if (!target || !viteConfigTarget || !routerTarget || !httpClientModelsTarget) {
+  throw new Error(
+    'Usage: node customize-upstream.mjs <app-layout.tsx> <vite.config.ts> <index.tsx> <http-client.models.ts>',
+  );
 }
 
 const source = fs.readFileSync(target, 'utf8');
@@ -56,3 +58,34 @@ const footer = `export const Footer: Component = () => {
 
 fs.writeFileSync(target, source.slice(0, start) + footer + source.slice(end), 'utf8');
 console.log(`Customized Enclosed footer in ${target}`);
+
+function replaceOnce(file, search, replacement, description) {
+  const fileSource = fs.readFileSync(file, 'utf8');
+  if (!fileSource.includes(search)) {
+    throw new Error(`Could not locate ${description} in ${file}`);
+  }
+
+  fs.writeFileSync(file, fileSource.replace(search, replacement), 'utf8');
+  console.log(`Customized ${description} in ${file}`);
+}
+
+replaceOnce(
+  viteConfigTarget,
+  'export default defineConfig({\n',
+  "export default defineConfig({\n  base: './',\n",
+  'Vite base path',
+);
+
+replaceOnce(
+  routerTarget,
+  `      <Router\n        children={getRoutes()}`,
+  `      <Router\n        base={new URL('.', window.location.href).pathname.replace(/\\/$/, '')}\n        children={getRoutes()}`,
+  'Ingress router base path',
+);
+
+replaceOnce(
+  httpClientModelsTarget,
+  '  origin = window.location.origin,\n',
+  '  origin = window.location.href,\n',
+  'Ingress-relative API base URL',
+);

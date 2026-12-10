@@ -1,5 +1,5 @@
 name: "Enclosed"
-version: "1.16.1-dev2"
+version: "1.16.1-dev3"
 slug: "enclosed"
 description: "Experimentelle, clientseitig verschlüsselte Privnotiz-Alternative mit Home-Assistant-Integration."
 url: "https://github.com/seb5594/Home-Assistant-Enclosed-App"
@@ -10,6 +10,8 @@ startup: services
 boot: auto
 init: false
 stage: experimental
+ingress: true
+ingress_port: 5594
 ports:
   5594/tcp: 5594
 ports_description:

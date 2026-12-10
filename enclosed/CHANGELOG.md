@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.16.1-dev2
+
+* Pinned the Home Assistant base image to `3.25-2026.11.1`.
+* Fixed the s6 oneshot startup command so the app can initialize correctly.
+
 ## 1.16.1-dev1
 
 * Initial experimental Home Assistant app based on Enclosed 1.16.1.

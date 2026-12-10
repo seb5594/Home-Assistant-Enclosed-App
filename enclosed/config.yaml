@@ -1,7 +1,7 @@
 name: "Enclosed"
-version: "1.16.1-dev3"
+version: "1.16.1-dev4"
 slug: "enclosed"
-description: "Experimentelle, clientseitig verschlüsselte Privnotiz-Alternative mit Home-Assistant-Integration."
+description: "Experimental, client-side encrypted private-note alternative with Home Assistant integration."
 url: "https://github.com/seb5594/Home-Assistant-Enclosed-App"
 arch:
   - amd64
@@ -15,7 +15,7 @@ ingress_port: 5594
 ports:
   5594/tcp: 5594
 ports_description:
-  5594/tcp: "Enclosed Web-UI and API"
+  5594/tcp: "Enclosed web UI and API (port 5594)"
 webui: "http://[HOST]:[PORT:5594]"
 panel_icon: "mdi:note-lock-outline"
 options:

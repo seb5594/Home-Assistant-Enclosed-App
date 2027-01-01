@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.16.1-dev5
+
+* Rebuild on Home Assistant Base `3.25-2026.12.0` without changing the upstream Enclosed version or runtime configuration.
+
 ## 1.16.1-dev4
 
 * Use the target platform when selecting the pinned Home Assistant base image.

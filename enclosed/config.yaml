@@ -1,5 +1,5 @@
 name: "Enclosed"
-version: "1.16.1-dev4"
+version: "1.16.1-dev5"
 slug: "enclosed"
 description: "Experimental, client-side encrypted private-note alternative with Home Assistant integration."
 url: "https://github.com/seb5594/Home-Assistant-Enclosed-App"

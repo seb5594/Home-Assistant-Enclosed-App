@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.25-2026.12.0
-ARG BUILD_VERSION=1.16.1-dev4
+ARG BUILD_VERSION=1.16.1-dev5
 ARG ENCLOSED_VERSION=1.16.1
 
 FROM node:26.12.1-alpine AS builder
